@@ -12,7 +12,10 @@ import { useScrollPagination } from '@fastgpt/web/hooks/useScrollPagination';
 import { getTeamMembers } from '../../api';
 import { useDebounce } from 'ahooks';
 
-function useOrg({ withPermission = true }: { withPermission?: boolean } = {}) {
+function useOrg({
+  withPermission = true,
+  enabled = true
+}: { withPermission?: boolean; enabled?: boolean } = {}) {
   const [orgStack, setOrgStack] = useState<OrgListItemType[]>([]);
   const [searchKey, setSearchKey] = useState('');
   // 使用防抖确保搜索使用最新的关键词，避免中文输入法导致的状态不一致
@@ -44,14 +47,16 @@ function useOrg({ withPermission = true }: { withPermission?: boolean } = {}) {
     refresh: refetchOrgs
   } = useRequest(
     () =>
-      getOrgList({
-        orgId: currentOrg._id,
-        withPermission: withPermission,
-        searchKey: debouncedSearchKey
-      }),
+      enabled
+        ? getOrgList({
+            orgId: currentOrg._id,
+            withPermission: withPermission,
+            searchKey: debouncedSearchKey
+          })
+        : Promise.resolve([]),
     {
       manual: false,
-      refreshDeps: [userInfo?.team?.teamId, path, currentOrg._id, debouncedSearchKey]
+      refreshDeps: [enabled, userInfo?.team?.teamId, path, currentOrg._id, debouncedSearchKey]
     }
   );
 
@@ -76,12 +81,16 @@ function useOrg({ withPermission = true }: { withPermission?: boolean } = {}) {
     }
   };
 
+  const memberFetcher: typeof getTeamMembers = enabled
+    ? getTeamMembers
+    : async () => ({ total: 0, list: [] });
+
   const {
     data: members = [],
     ScrollData: MemberScrollData,
     refreshList: refetchMembers,
     isInitialLoading: isLoadingMembers
-  } = useScrollPagination(getTeamMembers, {
+  } = useScrollPagination(memberFetcher, {
     pageSize: 20,
     params: {
       orgId: currentOrg._id,

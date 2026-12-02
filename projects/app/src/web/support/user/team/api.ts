@@ -53,7 +53,7 @@ export const getTeamMembers = (
   }>,
   cancelToken?: AbortController
 ) =>
-  POST<PaginationResponse<TeamMemberItemType>>(`/proApi/support/user/team/member/list`, props, {
+  POST<PaginationResponse<TeamMemberItemType>>(`/support/user/team/member/list`, props, {
     cancelToken
   });
 export const getTeamMemberCount = () =>

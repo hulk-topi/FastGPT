@@ -234,7 +234,7 @@ const Layout = ({ children }: { children: JSX.Element }) => {
 
   return (
     <>
-      <Box h={'100%'} bg={'myGray.100'}>
+      <Box h={'100%'} bg="linear-gradient(135deg, #F2FFF9 0%, #F5F8FF 52%, #EEF0FF 100%)">
         <Auth>
           <Box
             height={'100%'}

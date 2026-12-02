@@ -7,7 +7,7 @@ import type {
 } from '@fastgpt/global/openapi/support/permission/api';
 
 export const getCollaboratorList = (appId: GetAppCollaboratorListQueryType['appId']) =>
-  GET<GetAppCollaboratorListResponseType>('/proApi/core/app/collaborator/list', { appId });
+  GET<GetAppCollaboratorListResponseType>('/core/app/collaborator/list', { appId });
 
 export const postUpdateAppCollaborators = (body: UpdateAppCollaboratorBodyType) =>
-  POST<UpdateAppCollaboratorResponseType>('/proApi/core/app/collaborator/update', body);
+  POST<UpdateAppCollaboratorResponseType>('/core/app/collaborator/update', body);

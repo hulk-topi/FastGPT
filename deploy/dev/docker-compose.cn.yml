@@ -221,9 +221,17 @@ services:
     restart: always
     read_only: true
     tmpfs:
-      - /tmp:size=128m,noexec,nosuid,nodev
+      - /tmp/fastgpt-python-sandbox/tmp:rw,noexec,nosuid,nodev,size=512m,mode=0755
     cap_drop:
       - ALL
+    cap_add:
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - KILL
+      - SETGID
+      - SETUID
+      - SYS_CHROOT
     security_opt:
       - no-new-privileges:true
     environment:
@@ -404,7 +412,7 @@ services:
 
   # AI Proxy
   fastgpt-aiproxy:
-    image: registry.cn-hangzhou.aliyuncs.com/labring/aiproxy:v0.7.7
+    image: registry.cn-hangzhou.aliyuncs.com/labring/aiproxy:v0.8.0
     container_name: fastgpt-aiproxy
     restart: unless-stopped
     ports:

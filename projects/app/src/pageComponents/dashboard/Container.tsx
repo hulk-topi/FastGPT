@@ -193,12 +193,14 @@ const DashboardContainer = ({
           position={'fixed'}
           left={isPc ? navbarWidth : 0}
           top={0}
-          bg={'white'}
+          bg="linear-gradient(180deg, rgba(244,255,251,.96) 0%, rgba(247,249,255,.96) 58%, rgba(239,241,255,.96) 100%)"
           w={`220px`}
           h={'full'}
           borderLeft={'1px solid'}
           borderRight={'1px solid'}
-          borderColor={'myGray.200'}
+          borderColor="rgba(79,99,245,.12)"
+          boxShadow="10px 0 30px rgba(43,62,168,.06)"
+          backdropFilter="blur(20px)"
           pt={4}
           pb={2.5}
           zIndex={100}
@@ -225,7 +227,8 @@ const DashboardContainer = ({
                     color={'myGray.700'}
                     cursor={'pointer'}
                     _hover={{
-                      bg: 'primary.50'
+                      bg: 'rgba(255,255,255,.72)',
+                      color: 'primary.600'
                     }}
                     mb={0.5}
                     onClick={() => {
@@ -233,7 +236,11 @@ const DashboardContainer = ({
                       onCloseSidebar();
                     }}
                     {...(group.children.length === 0 &&
-                      selected && { bg: 'primary.100', color: 'primary.600' })}
+                      selected && {
+                        bg: 'linear-gradient(100deg, rgba(132,216,201,.28), rgba(79,99,245,.14))',
+                        color: 'primary.700',
+                        boxShadow: 'inset 3px 0 0 #3448EE'
+                      })}
                   >
                     <Avatar src={group.groupAvatar} w={'1rem'} mr={1.5} />
                     <Box fontWeight={'medium'}>{group.groupName}</Box>
@@ -306,7 +313,12 @@ const DashboardContainer = ({
         </Box>
       )}
 
-      <Box h={'100%'} pl={isPc ? `220px` : 0} position={'relative'} bg={'white'}>
+      <Box
+        h={'100%'}
+        pl={isPc ? `220px` : 0}
+        position={'relative'}
+        bg="radial-gradient(circle at 100% 0%, rgba(79,99,245,.10), transparent 30%), radial-gradient(circle at 20% 100%, rgba(132,216,201,.16), transparent 34%), rgba(255,255,255,.78)"
+      >
         {children({
           templateTags,
           templateList,

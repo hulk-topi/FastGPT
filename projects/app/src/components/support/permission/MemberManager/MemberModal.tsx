@@ -34,6 +34,7 @@ import {
 } from '@fastgpt/global/support/permission/utils';
 import { useConfirm } from '@fastgpt/web/hooks/useConfirm';
 import { ManageRoleVal, OwnerRoleVal } from '@fastgpt/global/support/permission/constant';
+import { useSystemStore } from '@/web/common/system/useSystemStore';
 
 const HoverBoxStyle = {
   bgColor: 'myGray.50',
@@ -49,6 +50,7 @@ function MemberModal({
 }) {
   const { t } = useSafeTranslation();
   const { userInfo } = useUserStore();
+  const isProService = useSystemStore((state) => state.feConfigs.isProService === true);
   const collaboratorDetailList = useContextSelector(CollaboratorContext, (v) => v.collaboratorList);
   const isInheritPermission = useContextSelector(CollaboratorContext, (v) => v.isInheritPermission);
   const defaultRole = useContextSelector(CollaboratorContext, (v) => v.defaultRole);
@@ -64,7 +66,7 @@ function MemberModal({
     searchKey,
     setSearchKey,
     debouncedSearchKey
-  } = useOrg({ withPermission: false });
+  } = useOrg({ withPermission: false, enabled: isProService });
 
   const {
     data: members,
@@ -83,6 +85,7 @@ function MemberModal({
 
   const { data: groups = [], loading: loadingGroupsAndOrgs } = useRequest(
     async () => {
+      if (!isProService) return [];
       if (!userInfo?.team?.teamId) return [];
       return getGroupList<false>({
         withMembers: false,
@@ -91,7 +94,7 @@ function MemberModal({
     },
     {
       manual: false,
-      refreshDeps: [userInfo?.team?.teamId, debouncedSearchKey]
+      refreshDeps: [isProService, userInfo?.team?.teamId, debouncedSearchKey]
     }
   );
 
@@ -167,10 +170,14 @@ function MemberModal({
   const entryList = useMemo(
     () => [
       { label: t('user:team.group.members'), icon: DEFAULT_USER_AVATAR, value: 'member' },
-      { label: t('user:team.org.org'), icon: DEFAULT_ORG_AVATAR, value: 'org' },
-      { label: t('user:team.group.group'), icon: DEFAULT_TEAM_AVATAR, value: 'group' }
+      ...(isProService
+        ? [
+            { label: t('user:team.org.org'), icon: DEFAULT_ORG_AVATAR, value: 'org' },
+            { label: t('user:team.group.group'), icon: DEFAULT_TEAM_AVATAR, value: 'group' }
+          ]
+        : [])
     ],
-    [t]
+    [isProService, t]
   );
 
   const memberWithPer = useMemo(() => {
@@ -332,7 +339,8 @@ function MemberModal({
                     </TeamMemberScrollData>
                   );
                 })()}
-              {(filterClass === 'org' || searchKey) &&
+              {isProService &&
+                (filterClass === 'org' || searchKey) &&
                 (() => {
                   const Orgs = orgs?.map((org) => {
                     const addTheOrg = () => {
@@ -392,7 +400,7 @@ function MemberModal({
                     </OrgMemberScrollData>
                   );
                 })()}
-              {(filterClass === 'group' || searchKey) && (
+              {isProService && (filterClass === 'group' || searchKey) && (
                 <Box
                   {...(searchKey
                     ? {}

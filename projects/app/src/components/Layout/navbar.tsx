@@ -20,20 +20,20 @@ export enum NavbarTypeEnum {
 }
 
 const itemStyles: BoxProps & LinkProps = {
-  my: 2,
+  my: 1.5,
   display: 'flex',
   flexDirection: 'column',
   alignItems: 'center',
   justifyContent: 'center',
   cursor: 'pointer',
-  w: '48px',
+  w: '50px',
   h: '58px',
-  borderRadius: 'md'
+  borderRadius: 'lg'
 };
 const hoverStyle: LinkProps = {
   _hover: {
-    bg: 'myGray.05',
-    color: 'primary.600'
+    bg: 'rgba(255,255,255,.14)',
+    color: 'white'
   }
 };
 
@@ -115,13 +115,6 @@ const Navbar = ({ unread }: { unread: number }) => {
     [lastChatAppId, lastPane, t, userInfo?.username]
   );
 
-  const isDashboardPage = useMemo(() => {
-    return router.pathname.startsWith('/dashboard');
-  }, [router.pathname]);
-  const isDetailPage = useMemo(() => {
-    return router.pathname.startsWith('/app/detail') || router.pathname.startsWith('/skill/detail');
-  }, [router.pathname]);
-
   return (
     <Flex
       flexDirection={'column'}
@@ -131,11 +124,20 @@ const Navbar = ({ unread }: { unread: number }) => {
       w={'100%'}
       userSelect={'none'}
       pb={2}
-      bg={isDashboardPage ? 'myGray.50' : isDetailPage ? 'myGray.25' : 'transparent'}
+      bg="linear-gradient(180deg, #72CFC5 0%, #527FD9 46%, #3448EE 100%)"
+      borderRight="1px solid rgba(255,255,255,.22)"
+      boxShadow="8px 0 28px rgba(52,72,238,.12)"
     >
       {/* logo */}
-      <Box flex={'0 0 auto'} mb={3}>
-        <MyImage w={9} h={9} src={LOGO_ICON} />
+      <Box
+        flex={'0 0 auto'}
+        mb={3}
+        p={1.5}
+        borderRadius="lg"
+        bg="rgba(255,255,255,.92)"
+        boxShadow="0 8px 20px rgba(37,58,170,.18)"
+      >
+        <MyImage w={7} h={7} src={LOGO_ICON} />
       </Box>
       {/* 导航列表 */}
       <Box flex={1}>
@@ -150,14 +152,13 @@ const Navbar = ({ unread }: { unread: number }) => {
               {...itemStyles}
               {...(isActive
                 ? {
-                    bg: 'white',
-                    boxShadow:
-                      '0px 0px 1px 0px rgba(19, 51, 107, 0.08), 0px 4px 4px 0px rgba(19, 51, 107, 0.05)'
+                    bg: 'rgba(255,255,255,.94)',
+                    boxShadow: '0 10px 24px rgba(28,45,145,.22)'
                   }
                 : {
                     bg: 'transparent',
                     _hover: {
-                      bg: isDashboardPage || isDetailPage ? 'white' : 'rgba(255,255,255,0.9)'
+                      bg: 'rgba(255,255,255,.14)'
                     }
                   })}
               {...(item.link !== router.asPath
@@ -180,7 +181,7 @@ const Navbar = ({ unread }: { unread: number }) => {
                     }
                   : {
                       name: item.icon as any,
-                      color: 'myGray.400'
+                      color: 'rgba(255,255,255,.78)'
                     })}
                 width={'24px'}
                 height={'24px'}
@@ -190,7 +191,7 @@ const Navbar = ({ unread }: { unread: number }) => {
                 transform={'scale(0.9)'}
                 mt={'5px'}
                 lineHeight={1}
-                color={isActive ? 'primary.700' : 'myGray.500'}
+                color={isActive ? 'primary.700' : 'rgba(255,255,255,.82)'}
               >
                 {item.label}
               </Box>
@@ -208,7 +209,7 @@ const Navbar = ({ unread }: { unread: number }) => {
             prefetch
             href={`/account/inform`}
             mb={0}
-            color={'myGray.500'}
+            color={'rgba(255,255,255,.82)'}
             height={'48px'}
           >
             <Badge count={unread}>
@@ -229,7 +230,7 @@ const Navbar = ({ unread }: { unread: number }) => {
               {...itemStyles}
               {...hoverStyle}
               mt={0}
-              color={'myGray.400'}
+              color={'rgba(255,255,255,.82)'}
               height={'48px'}
             >
               <Avatar src={item.avatar} borderRadius={'md'} width={'26px'} height={'26px'} />
@@ -246,7 +247,7 @@ const Navbar = ({ unread }: { unread: number }) => {
             {...itemStyles}
             {...hoverStyle}
             mt={0}
-            color={'myGray.400'}
+            color={'rgba(255,255,255,.82)'}
             height={'48px'}
           >
             <MyIcon name={'common/gitInlight'} width={'26px'} height={'26px'} />
@@ -254,8 +255,16 @@ const Navbar = ({ unread }: { unread: number }) => {
         </MyTooltip>
       )}
 
-      <Box flex={'0 0 auto'} mb={4} cursor={'pointer'} onClick={() => router.push('/account/info')}>
-        <Avatar w={9} src={userInfo?.avatar} borderRadius={'50%'} />
+      <Box
+        flex={'0 0 auto'}
+        mb={4}
+        cursor={'pointer'}
+        p="2px"
+        border="1px solid rgba(255,255,255,.72)"
+        borderRadius="50%"
+        onClick={() => router.push('/account/info')}
+      >
+        <Avatar w={8} src={userInfo?.avatar} borderRadius={'50%'} />
       </Box>
     </Flex>
   );

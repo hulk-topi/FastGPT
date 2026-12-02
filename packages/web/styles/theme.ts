@@ -26,7 +26,7 @@ const { definePartsStyle: tablePart, defineMultiStyleConfig: tableMultiStyle } =
 const { definePartsStyle: radioParts, defineMultiStyleConfig: radioStyle } =
   createMultiStyleConfigHelpers(radioAnatomy.keys);
 
-export const shadowLight = '0px 0px 0px 2.4px rgba(51, 112, 255, 0.15)';
+export const shadowLight = '0 0 0 3px rgba(52, 72, 238, 0.14)';
 
 // 按键
 const Button = defineStyleConfig({
@@ -140,12 +140,13 @@ const Button = defineStyleConfig({
   },
   variants: {
     primary: {
-      bg: 'primary.600',
+      bg: 'linear-gradient(110deg, #5C9BDD 0%, #3448EE 100%)',
       color: 'white',
       border: 'none',
-      boxShadow: '0px 0px 1px 0px rgba(19, 51, 107, 0.08), 0px 1px 2px 0px rgba(19, 51, 107, 0.05)',
+      boxShadow: '0 8px 20px rgba(52, 72, 238, 0.18)',
       _hover: {
-        filter: 'brightness(120%)'
+        filter: 'brightness(108%)',
+        boxShadow: '0 10px 24px rgba(52, 72, 238, 0.24)'
       },
       _disabled: {
         bg: 'primary.7 !important'
@@ -390,6 +391,7 @@ const Input: ComponentStyleConfig = {
       field: {
         border: '1px solid',
         borderColor: 'borderColor.low',
+        bg: 'rgba(255, 255, 255, 0.72)',
         px: 3,
         _focus: {
           borderColor: 'primary.500',
@@ -903,7 +905,8 @@ export const theme = extendTheme({
         fontWeight: 'normal',
         height: '100%',
         overflow: 'hidden',
-        fontSize: '16px'
+        fontSize: '16px',
+        background: 'linear-gradient(135deg, #F4FFF9 0%, #F4F7FF 58%, #EEF0FF 100%)'
       },
       a: {
         color: 'primary.600'
@@ -949,23 +952,35 @@ export const theme = extendTheme({
       900: '#111824'
     },
     primary: {
-      1: 'rgba(51, 112, 255, 0.1)',
-      '015': 'rgba(51, 112, 255, 0.15)',
-      3: 'rgba(51, 112, 255, 0.3)',
-      5: 'rgba(51, 112, 255, 0.5)',
-      7: 'rgba(51, 112, 255, 0.7)',
-      9: 'rgba(51, 112, 255, 0.9)',
+      1: 'rgba(52, 72, 238, 0.08)',
+      '015': 'rgba(52, 72, 238, 0.15)',
+      3: 'rgba(52, 72, 238, 0.3)',
+      5: 'rgba(52, 72, 238, 0.5)',
+      7: 'rgba(52, 72, 238, 0.7)',
+      9: 'rgba(52, 72, 238, 0.9)',
 
-      50: '#F0F4FF',
-      100: '#E1EAFF',
-      200: '#C5D7FF',
-      300: '#94B5FF',
-      400: '#5E8FFF',
-      500: '#487FFF',
-      600: '#3370FF',
-      700: '#2B5FD9',
-      800: '#2450B5',
-      900: '#1D4091'
+      50: '#F0F3FF',
+      100: '#E2E7FF',
+      200: '#CAD3FF',
+      300: '#A5B4FF',
+      400: '#7085FF',
+      500: '#4F63F5',
+      600: '#3448EE',
+      700: '#2939C9',
+      800: '#2634A2',
+      900: '#222F7E'
+    },
+    brandMint: {
+      50: '#EFFFFA',
+      100: '#D9F8EF',
+      200: '#B9EEE1',
+      300: '#84D8C9',
+      400: '#5BC4B4',
+      500: '#34A997',
+      600: '#278778',
+      700: '#236C62',
+      800: '#215750',
+      900: '#1F4944'
     },
     blue: {
       1: 'rgba(51, 112, 255, 0.1)',
@@ -1075,11 +1090,11 @@ export const theme = extendTheme({
     none: '0',
     xs: '0.25rem',
     sm: '0.375rem',
-    md: '0.5rem',
-    semilg: '0.625rem',
-    lg: '0.75rem',
-    xl: '1rem',
-    xxl: '1.25rem'
+    md: '0.625rem',
+    semilg: '0.75rem',
+    lg: '0.875rem',
+    xl: '1.125rem',
+    xxl: '1.5rem'
   },
   shadows: {
     1: '0 1px 2px 0 rgba(19, 51, 107, 0.05), 0 0 1px 0 rgba(19, 51, 107, 0.08)',
@@ -1087,10 +1102,10 @@ export const theme = extendTheme({
     2: '0px 4px 4px 0px rgba(19, 51, 107, 0.05), 0px 0px 1px 0px rgba(19, 51, 107, 0.08)',
     3: '0px 4px 10px 0px rgba(19, 51, 107, 0.08), 0px 0px 1px 0px rgba(19, 51, 107, 0.08)',
     3.5: '0px 4px 10px 0px rgba(19, 51, 107, 0.10), 0px 0px 1px 0px rgba(19, 51, 107, 0.10)',
-    4: '0px 12px 16px -4px rgba(19, 51, 107, 0.20), 0px 0px 1px 0px rgba(19, 51, 107, 0.20)',
-    5: '0px 20px 24px -8px rgba(19, 51, 107, 0.15), 0px 0px 1px 0px rgba(19, 51, 107, 0.15)',
-    6: '0px 24px 48px -12px rgba(19, 51, 107, 0.20), 0px 0px 1px 0px rgba(19, 51, 107, 0.20)',
-    7: '0px 32px 64px -12px rgba(19, 51, 107, 0.20), 0px 0px 1px 0px rgba(19, 51, 107, 0.20)',
+    4: '0 12px 24px -8px rgba(43, 62, 168, 0.20), 0 1px 2px rgba(43, 62, 168, 0.08)',
+    5: '0 20px 36px -12px rgba(43, 62, 168, 0.18), 0 1px 2px rgba(43, 62, 168, 0.08)',
+    6: '0 28px 52px -16px rgba(43, 62, 168, 0.22), 0 1px 2px rgba(43, 62, 168, 0.08)',
+    7: '0 36px 72px -20px rgba(43, 62, 168, 0.24), 0 1px 2px rgba(43, 62, 168, 0.08)',
     focus: shadowLight,
     outline: 'none'
   },
